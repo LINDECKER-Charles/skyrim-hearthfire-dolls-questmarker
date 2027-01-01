@@ -1,0 +1,139 @@
+{
+  "objectives": {
+    "in": "Trouver la {doll} ({place})",
+    "near": "Trouver la {doll} (aux alentours : {place})"
+  },
+  "welcome": "Hearthfire Dolls Quest Markers : trouvez une poupée pour débloquer la quête de son groupe, ou choisissez quoi afficher dans le menu de configuration des mods.",
+  "dolls": {
+    "dragonborn": "poupée Enfant de dragon",
+    "graybeard": "poupée Grise-Barbe",
+    "dragon-priest": "poupée Prêtre-dragon",
+    "dragonplate": "poupée en plaques de dragon",
+    "imperial": "poupée impériale",
+    "stormcloak": "poupée Sombrage",
+    "thalmor": "poupée Thalmor",
+    "executioner": "poupée Bourreau",
+    "dark-brotherhood": "poupée de la Confrérie noire",
+    "jester": "poupée Bouffon",
+    "thief": "poupée Voleur",
+    "nightingale": "poupée Rossignol",
+    "mage": "poupée Mage",
+    "archmage": "poupée Archimage",
+    "psijic": "poupée Psijique",
+    "frost-atronach": "poupée Atronach de glace",
+    "steel-plate": "poupée en plaques d'acier",
+    "elven": "poupée en armure elfique",
+    "glass": "poupée en armure de verre",
+    "ebony": "poupée en armure d'ébonite",
+    "chef": "poupée Cuisinier",
+    "blacksmith": "poupée Forgeron",
+    "companion": "poupée Compagnon",
+    "prisoner": "poupée Prisonnier",
+    "redguard": "poupée Rougegarde",
+    "orc": "poupée Orque",
+    "forsworn": "poupée Parjure",
+    "falmer": "poupée Falmer",
+    "dwarven": "poupée en armure dwemer",
+    "spriggan": "poupée Spriggan",
+    "mythic-dawn": "poupée de l'Aube mythique",
+    "hooded": "poupée encapuchonnée",
+    "solitude-guard": "poupée Garde de Solitude",
+    "markarth-guard": "poupée Garde de Markarth",
+    "hjaalmarch-guard": "poupée Garde de Hjaalmarch",
+    "whiterun-guard": "poupée Garde de Blancherive",
+    "falkreath-guard": "poupée Garde d'Épervine",
+    "riften-guard": "poupée Garde de Faillaise",
+    "windhelm-guard": "poupée Garde de Vendeaume",
+    "dawnstar-guard": "poupée Garde d'Aubétoile",
+    "winterhold-guard": "poupée Garde de Fortdhiver"
+  },
+  "themes": {
+    "voice": {
+      "title": "Poupées : Voix et dragons",
+      "started": "Quelqu'un coud des poupées à l'image des grands noms des guerres draconiques : l'Enfant de dragon, une Grise-Barbe, un prêtre-dragon et un guerrier en plaques de dragon. Elles ne devraient pas rester seules.",
+      "completed": "Les quatre poupées de la Voix sont réunies. Aucune ne m'a encore crié dessus."
+    },
+    "war": {
+      "title": "Poupées : guerre et justice",
+      "started": "Un Impérial, un Sombrage, un Thalmor et un bourreau. Dans la vraie vie, ils ne partageraient jamais une étagère : il va falloir leur en construire une.",
+      "completed": "Les quatre poupées de la guerre sont réunies. C'est la seule trêve de Bordeciel qui tienne."
+    },
+    "shadows": {
+      "title": "Poupées : lames de l'ombre",
+      "started": "Un assassin de la Confrérie noire, un bouffon, un voleur et un Rossignol : quelqu'un a fait des poupées de tous ceux qu'il vaut mieux ne pas croiser la nuit.",
+      "completed": "Les quatre poupées de l'ombre sont réunies. Je les compte tous les matins, au cas où."
+    },
+    "magic": {
+      "title": "Poupées : magie",
+      "started": "Un mage, un archimage, un moine psijique et un atronach de glace. Toute une académie à réunir, et elle tient dans un sac.",
+      "completed": "Les quatre poupées de la magie sont réunies. L'atronach n'a encore fondu sur personne."
+    },
+    "armor": {
+      "title": "Poupées : belles armures",
+      "started": "Plaques d'acier, elfique, verre, ébonite : celui qui a cousu ces poupées connaissait le travail des meilleurs forgerons, jusqu'à la dernière boucle.",
+      "completed": "Les quatre poupées en armure sont réunies. Elles sont mieux équipées que la plupart des gardes."
+    },
+    "trades": {
+      "title": "Poupées : gens de tous les jours",
+      "started": "Toutes les poupées ne sont pas des héros. Un cuisinier, un forgeron, un Compagnon et un prisonnier attendent quelque part dans les villes de Bordeciel.",
+      "completed": "Les quatre poupées des gens de tous les jours sont réunies. Le prisonnier est libre, enfin."
+    },
+    "peoples": {
+      "title": "Poupées : peuples du pays",
+      "started": "Un Rougegarde, un Orque, un Parjure et un Falmer : quatre poupées, chacune laissée parmi ceux à qui elle ressemble. Il ne sera pas simple de les approcher.",
+      "completed": "Les quatre poupées des peuples sont réunies. Elles s'entendent bien, ce qu'on ne peut pas dire des originaux."
+    },
+    "mysteries": {
+      "title": "Poupées : secrets et mystères",
+      "started": "Un guerrier en armure dwemer, un spriggan, un cultiste de l'Aube mythique et un inconnu encapuchonné. Chacune de ces poupées sait quelque chose qu'elle ne dira pas.",
+      "completed": "Les quatre poupées des mystères sont réunies. Elles n'ont toujours pas dit un mot."
+    },
+    "west": {
+      "title": "Poupées : gardes de l'ouest",
+      "started": "Solitude, Markarth et Hjaalmarch ont chacune une poupée de leurs gardes. Elles veillent dans les casernes, à côté des vrais.",
+      "completed": "Les trois gardes de l'ouest sont réunis. Mon étagère n'a jamais été aussi sûre."
+    },
+    "south": {
+      "title": "Poupées : gardes du sud",
+      "started": "Blancherive, Épervine et Faillaise ont chacune une poupée de leurs gardes. Personne ne signalera leur disparition, surtout pas à la garde.",
+      "completed": "Les trois gardes du sud sont réunis. Aucun n'a parlé de flèche dans le genou."
+    },
+    "north": {
+      "title": "Poupées : gardes du nord",
+      "started": "Vendeaume, Aubétoile et Fortdhiver ont chacune une poupée de leurs gardes. Elles doivent avoir froid là-haut, faites de tissu et de paille.",
+      "completed": "Les trois gardes du nord sont réunis. Ils passeront l'hiver à l'intérieur."
+    }
+  },
+  "menu": {
+    "PageQuests": "Quêtes",
+    "PageMarkers": "Marqueurs",
+    "PageDolls": "Poupées",
+    "NotReady": "Comptage des poupées... Fermez le menu et revenez dans quelques secondes.",
+    "HeaderQuests": "Quêtes de poupées",
+    "Quests": "Quêtes dans le journal",
+    "QuestsInfo": "Décoché : les quêtes de poupées quittent le journal, avec leurs marqueurs. Vos choix sont conservés et vos trouvailles comptent toujours.",
+    "Follow": "Suivre les nouvelles quêtes",
+    "FollowInfo": "Coché : une quête de poupées qui apparaît devient active aussitôt, ses marqueurs s'affichent sur la carte et la boussole. Décoché : vous l'activez vous-même dans le journal.",
+    "ShowAll": "Afficher toutes les quêtes",
+    "ShowAllInfo": "Règle les onze quêtes sur « Toujours » : chaque poupée restante a son objectif, sans attendre une première trouvaille.",
+    "DiscoverAll": "Attendre la première poupée",
+    "DiscoverAllInfo": "Remet les onze quêtes sur « À la découverte » : une quête s'affiche dès que vous avez trouvé une poupée de son groupe.",
+    "HeaderStatus": "Collection",
+    "Found": "Poupées trouvées",
+    "Version": "Version",
+    "HeaderModes": "Quand afficher chaque quête",
+    "ModeDiscovery": "À la découverte",
+    "ModeAlways": "Toujours",
+    "ModeNever": "Jamais",
+    "ModeInfo": "À la découverte : dès qu'une poupée du groupe est trouvée. Toujours : maintenant. Jamais : masquée, même si ses poupées sont trouvées. Appliqué à la fermeture du menu.",
+    "Completed": "Terminée",
+    "HeaderMarkers": "Marqueurs",
+    "Markers": "Marqueurs sur carte et boussole",
+    "MarkersInfo": "Décoché : les quêtes restent dans le journal, avec le lieu de chaque poupée par écrit, mais rien ne s'affiche sur la carte ni la boussole.",
+    "HeaderMarkerList": "Marqueurs de chaque quête",
+    "MarkerInfo": "Décoché : cette quête garde ses objectifs dans le journal, sans marqueurs. Appliqué à la fermeture du menu.",
+    "Undiscovered": "???",
+    "FoundState": "Trouvée",
+    "DollInfo": "Sélectionnez une poupée pour la marquer trouvée ou non trouvée, par exemple une poupée rangée chez vous avant l'installation de ce mod. Une quête terminée ne change plus."
+  }
+}
