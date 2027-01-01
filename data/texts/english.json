@@ -1,0 +1,139 @@
+{
+  "objectives": {
+    "in": "Find the {doll} ({place})",
+    "near": "Find the {doll} (near {place})"
+  },
+  "welcome": "Hearthfire Dolls Quest Markers: find a doll to unlock its quest.",
+  "dolls": {
+    "dragonborn": "Dragonborn Doll",
+    "graybeard": "Graybeard Doll",
+    "dragon-priest": "Dragon Priest Doll",
+    "dragonplate": "Dragonplate Doll",
+    "imperial": "Imperial Doll",
+    "stormcloak": "Stormcloak Doll",
+    "thalmor": "Thalmor Doll",
+    "executioner": "Executioner Doll",
+    "dark-brotherhood": "Dark Brotherhood Doll",
+    "jester": "Jester Doll",
+    "thief": "Thief Doll",
+    "nightingale": "Nightingale Doll",
+    "mage": "Mage Doll",
+    "archmage": "Archmage Doll",
+    "psijic": "Psijic Doll",
+    "frost-atronach": "Frost Atronach Doll",
+    "steel-plate": "Steelplate Doll",
+    "elven": "Elven Doll",
+    "glass": "Glass Doll",
+    "ebony": "Ebony Doll",
+    "chef": "Chef Doll",
+    "blacksmith": "Blacksmith Doll",
+    "companion": "Companion Doll",
+    "prisoner": "Prisoner Doll",
+    "redguard": "Redguard Doll",
+    "orc": "Orc Doll",
+    "forsworn": "Forsworn Doll",
+    "falmer": "Falmer Doll",
+    "dwarven": "Dwarven Doll",
+    "spriggan": "Spriggan Doll",
+    "mythic-dawn": "Mythic Dawn Doll",
+    "hooded": "Hooded Doll",
+    "solitude-guard": "Solitude Guard Doll",
+    "markarth-guard": "Markarth Guard Doll",
+    "hjaalmarch-guard": "Hjaalmarch Guard Doll",
+    "whiterun-guard": "Whiterun Guard Doll",
+    "falkreath-guard": "Falkreath Guard Doll",
+    "riften-guard": "Riften Guard Doll",
+    "windhelm-guard": "Windhelm Guard Doll",
+    "dawnstar-guard": "Dawnstar Guard Doll",
+    "winterhold-guard": "Winterhold Guard Doll"
+  },
+  "themes": {
+    "voice": {
+      "title": "Dolls: Voice and Dragons",
+      "started": "Someone sews dolls after the great names of the dragon wars: the Dragonborn, a Graybeard, a dragon priest and a warrior clad in dragon bone. They should not be left alone.",
+      "completed": "The four dolls of the Voice are together. None of them has shouted at me so far."
+    },
+    "war": {
+      "title": "Dolls: War and Justice",
+      "started": "An Imperial, a Stormcloak, a Thalmor and a headsman. In the real Skyrim they would never share a shelf, so I will have to build them one.",
+      "completed": "The four dolls of the war are together. It is the only truce in Skyrim that holds."
+    },
+    "shadows": {
+      "title": "Dolls: Blades and Shadows",
+      "started": "A Dark Brotherhood assassin, a jester, a thief and a Nightingale: someone made dolls of the people no one should meet at night.",
+      "completed": "The four dolls of the shadows are together. I count them every morning, just to be sure."
+    },
+    "magic": {
+      "title": "Dolls: Magic",
+      "started": "A mage, an Archmage, a Psijic monk and a frost atronach. There is a whole college to gather, and it fits in a bag.",
+      "completed": "The four dolls of magic are together. The atronach has not melted on anyone yet."
+    },
+    "armor": {
+      "title": "Dolls: Fine Armor",
+      "started": "Steel plate, elven, glass, ebony: whoever sewed these dolls knew the work of the best smiths, down to the last buckle.",
+      "completed": "The four armored dolls are together. They are better equipped than most guards."
+    },
+    "trades": {
+      "title": "Dolls: Everyday Folk",
+      "started": "Not every doll is a hero. A chef, a blacksmith, a Companion and a prisoner are waiting somewhere in the cities of Skyrim.",
+      "completed": "The four dolls of everyday folk are together. The prisoner is free, at last."
+    },
+    "peoples": {
+      "title": "Dolls: Peoples of the Land",
+      "started": "A Redguard, an Orc, a Forsworn and a Falmer: four dolls, each left among the people it looks like. They will not be easy to reach.",
+      "completed": "The four dolls of the peoples are together. They get along, which is more than I can say for the originals."
+    },
+    "mysteries": {
+      "title": "Dolls: Secrets and Mysteries",
+      "started": "A warrior in Dwarven armor, a spriggan, a Mythic Dawn cultist and a hooded stranger. Each of these dolls knows something it will not tell.",
+      "completed": "The four dolls of the mysteries are together. They still have not said a word."
+    },
+    "west": {
+      "title": "Dolls: Guards of the West",
+      "started": "Solitude, Markarth and Hjaalmarch each gave their guards a doll. They stand watch in the barracks, next to the real ones.",
+      "completed": "The three guards of the west are together. My shelf has never been so safe."
+    },
+    "south": {
+      "title": "Dolls: Guards of the South",
+      "started": "Whiterun, Falkreath and Riften each gave their guards a doll. No one will report them missing, not even to the guard.",
+      "completed": "The three guards of the south are together. Not one of them has mentioned an arrow."
+    },
+    "north": {
+      "title": "Dolls: Guards of the North",
+      "started": "Windhelm, Dawnstar and Winterhold each gave their guards a doll. They must be cold up there, in cloth and straw.",
+      "completed": "The three guards of the north are together. They will spend the winter indoors."
+    }
+  },
+  "menu": {
+    "PageQuests": "Quests",
+    "PageMarkers": "Markers",
+    "PageDolls": "Dolls",
+    "NotReady": "Counting the dolls... Close the menu and come back in a few seconds.",
+    "HeaderQuests": "Doll quests",
+    "Quests": "Quests in the journal",
+    "QuestsInfo": "Unticked: the doll quests leave the journal, with their markers. Your choices are kept, and the dolls you find still count.",
+    "Follow": "Follow new quests",
+    "FollowInfo": "Ticked: a doll quest that appears is set active at once, so its markers show on the map and compass. Unticked: you activate it yourself in the journal.",
+    "ShowAll": "Show all quests now",
+    "ShowAllInfo": "Sets the eleven quests to \"Always\": every doll left gets its objective, without waiting for the first find.",
+    "DiscoverAll": "Wait for the first doll",
+    "DiscoverAllInfo": "Sets the eleven quests back to \"On discovery\": a quest shows once you have found one doll of its group.",
+    "HeaderStatus": "Collection",
+    "Found": "Dolls found",
+    "Version": "Version",
+    "HeaderModes": "When each quest is shown",
+    "ModeDiscovery": "On discovery",
+    "ModeAlways": "Always",
+    "ModeNever": "Never",
+    "ModeInfo": "On discovery: once one doll of the group is found. Always: now. Never: hidden, even when its dolls are found. Applied when you close the menu.",
+    "Completed": "Completed",
+    "HeaderMarkers": "Markers",
+    "Markers": "Map and compass markers",
+    "MarkersInfo": "Unticked: the quests stay in the journal, with the place of each doll in writing, but nothing shows on the map or compass.",
+    "HeaderMarkerList": "Markers of each quest",
+    "MarkerInfo": "Unticked: this quest keeps its objectives in the journal, without markers. Applied when you close the menu.",
+    "Undiscovered": "???",
+    "FoundState": "Found",
+    "DollInfo": "Select a doll to mark it as found or not found, for instance one you stored at home before installing this mod. A completed quest can no longer change."
+  }
+}

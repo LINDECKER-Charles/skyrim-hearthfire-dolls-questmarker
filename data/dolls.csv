@@ -1,0 +1,42 @@
+theme,slot,doll,editor_id,item,doll_ref,place_kind,place,place_name,anchor
+voice,1,dragonborn,BYOHDragonbornDoll,000D64,000D72,In,018E34:Skyrim.esm,High Hrothgar,1094DD
+voice,2,graybeard,BYOHGraybeardDoll,00081C,000837,In,018E34:Skyrim.esm,High Hrothgar,1094DA
+voice,3,dragon-priest,BYOHDragonPriestDoll,00080A,000812,Near,01916B:Skyrim.esm,Bonestrewn Crest,0F52E8
+voice,4,dragonplate,BYOHDragonplateDoll,000815,00083F,In,019262:Skyrim.esm,Labyrinthian,0BBDA8
+war,1,imperial,BYOHImperialDoll,00080C,000804,In,02008A:Skyrim.esm,Castle Dour,056F15
+war,2,stormcloak,BYOHStormcloakDoll,00080F,000802,In,0209F2:Skyrim.esm,Palace of the Kings,0C0E42
+war,3,thalmor,BYOHThalmorDoll,000811,000805,In,018C92:Skyrim.esm,Thalmor Embassy,07CBD1
+war,4,executioner,BYOHExecutionerDoll,00080B,000806,In,018A4A:Skyrim.esm,Helgen,0B79A5
+shadows,1,dark-brotherhood,BYOHDBDoll,000D63,000D73,In,020096:Skyrim.esm,Vittoria Vici's House,016AFA
+shadows,2,jester,BYOHJesterDoll,000D65,000D71,In,019429:Skyrim.esm,Dawnstar Sanctuary,050738
+shadows,3,thief,BYOHThiefDoll,000D69,000D6C,In,022650:Skyrim.esm,Thieves Guild Headquarters,1032B0
+shadows,4,nightingale,BYOHNightingaleDoll,000827,00082E,In,039AA9:Skyrim.esm,Nightingale Hall,05A141
+magic,1,mage,BYOHMageDoll,000D66,000D70,In,076F3A:Skyrim.esm,Winterhold College,036EA3
+magic,2,archmage,BYOHArchmageDoll,000814,00082A,In,0D16E6:Skyrim.esm,Arch Mage's Quarters,0CB1B3
+magic,3,psijic,BYOHPsiijicDoll,000829,000841,In,019299:Skyrim.esm,Saarthal,0A393A
+magic,4,frost-atronach,BYOHFrostAtronachDoll,00083E,000840,In,019177:Skyrim.esm,Fellglow Keep,073A6B
+armor,1,steel-plate,BYOHNordplateDoll,000828,00082B,In,09B9D2:Skyrim.esm,Uthgerd's House,0918E5
+armor,2,elven,BYOHElvenDoll,000818,00083A,In,01F316:Skyrim.esm,Understone Keep,0647A4
+armor,3,glass,BYOHGlassDoll,00081B,000839,In,019285:Skyrim.esm,Northwatch Keep,04B43A
+armor,4,ebony,BYOHEbonyDoll,000817,000838,Near,019176:Skyrim.esm,Fallowstone Cave,10E688
+trades,1,chef,BYOHChefDoll,000D62,000D74,In,01F316:Skyrim.esm,Understone Keep,036FA1
+trades,2,blacksmith,BYOHBlacksmithDoll,000809,000807,In,01F86A:Skyrim.esm,Warmaiden's,01DB55
+trades,3,companion,BYOHWolfDoll,000D6A,000D6B,In,01F877:Skyrim.esm,Jorrvaskr,023E51
+trades,4,prisoner,BYOHPrisonerDoll,000D67,000D6F,In,0209E7:Skyrim.esm,Bloodworks,092A56
+peoples,1,redguard,BYOHRedguardDoll,000D68,000D6E,In,018EE2:Skyrim.esm,Swindler's Den,042472
+peoples,2,orc,BYOHOrcishDoll,00080E,000803,In,01F7FD:Skyrim.esm,Burguk's Longhouse,0EC38A
+peoples,3,forsworn,BYOHForswornDoll,00081A,00083D,Near,019170:Skyrim.esm,Red Eagle Redoubt,09FE58
+peoples,4,falmer,BYOHFalmerDoll,000819,00083C,In,019186:Skyrim.esm,Frostflow Lighthouse,0D0938
+mysteries,1,dwarven,BYOHDwarvenDoll,000816,00083B,In,018EE8:Skyrim.esm,Blackreach,0EEC93
+mysteries,2,spriggan,BYOHSprigganDoll,000810,000813,In,01927E:Skyrim.esm,Moss Mother Cavern,01E5F2
+mysteries,3,mythic-dawn,BYOHMythicDawnDoll,00080D,000808,In,0240CF:Skyrim.esm,Silus Vesuius's House,0240CA
+mysteries,4,hooded,BYOHHoodedDoll,000826,00082C,In,05254C:Skyrim.esm,Abandoned Shack,050F2A
+west,1,solitude-guard,BYOHGuardSolitudeDoll,000822,000831,In,02008A:Skyrim.esm,Castle Dour,10A9BD
+west,2,markarth-guard,BYOHGuardMarkarthDoll,000820,000833,In,01F311:Skyrim.esm,Markarth Guard Tower,08A2BF
+west,3,hjaalmarch-guard,BYOHGuardHjaalmarchDoll,00081F,000834,In,018A53:Skyrim.esm,Morthal,01EB97
+south,1,whiterun-guard,BYOHGuardWhiterunDoll,000823,000830,In,018A56:Skyrim.esm,Whiterun,0D46B7
+south,2,falkreath-guard,BYOHGuardFalkreathDoll,00081E,000835,In,1033AE:Skyrim.esm,Falkreath Barracks,1033B0
+south,3,riften-guard,BYOHGuardRiftenDoll,000821,000832,In,022646:Skyrim.esm,Riften Mistveil Keep,10DE25
+north,1,windhelm-guard,BYOHGuardWindhelmDoll,000824,00082F,In,0209CB:Skyrim.esm,Aretino Residence,016812
+north,2,dawnstar-guard,BYOHGuardDawnstarDoll,00081D,000836,In,018A50:Skyrim.esm,Dawnstar,0C4A98
+north,3,winterhold-guard,BYOHGuardWinterholdDoll,000825,00082D,Near,018A51:Skyrim.esm,Winterhold,000EAC
