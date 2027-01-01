@@ -24,7 +24,7 @@ public sealed class ModVerifierTests : IDisposable
         var result = _installation.Verify();
 
         Assert.Empty(result.Checks.SelectMany(c => c.Problems));
-        Assert.Equal(11, result.Checks.Count);
+        Assert.Equal(12, result.Checks.Count);
         Assert.Equal(ModLayout.Files, result.Files.Select(f => f.RelativePath));
     }
 
@@ -53,6 +53,62 @@ public sealed class ModVerifierTests : IDisposable
         _installation.BuildMod(mod => Theme(mod).Objectives[0].Targets[0].AliasID = 1);
 
         AssertOnlyFailure("Quêtes de poupées");
+    }
+
+    public static TheoryData<string, Action<SkyrimMod>> ServiceAlterations => new()
+    {
+        { "suivi jamais lancé", mod => mod.Quests[ModRecords.TrackerQuest].Flags = 0 },
+        { "menu jamais lancé", mod => mod.Quests[ModRecords.MenuQuest].Flags = 0 },
+        { "alias du suivi sur une autre référence", mod => mod.Quests[ModRecords.TrackerQuest].Aliases[0].ForcedReference.SetTo(new FormKey(DollMod.PluginKey, 0x800)) },
+        { "menu sans alias", mod => mod.Quests[ModRecords.MenuQuest].Aliases.Clear() },
+        { "script du joueur sur un autre alias", mod => AliasScript(mod, ModRecords.TrackerQuest).Property.Alias = 5 },
+        { "script de SkyUI sur un autre alias", mod => AliasScript(mod, ModRecords.MenuQuest).Property.Alias = 5 },
+        { "script de SkyUI absent", mod => AliasScript(mod, ModRecords.MenuQuest).Scripts[0].Name = ModScripts.PlayerAlias.Name },
+        { "accueil dans une fenêtre", mod => mod.Messages.First().Flags |= Message.Flag.MessageBox },
+    };
+
+    [Theory]
+    [MemberData(nameof(ServiceAlterations), DisableDiscoveryEnumeration = true)]
+    public void CatchesAServiceThatWouldStayDead(string what, Action<SkyrimMod> alter)
+    {
+        _installation.BuildMod(alter);
+
+        Assert.NotEmpty(what);
+        AssertOnlyFailure("Suivi, menu et accueil");
+    }
+
+    public static TheoryData<string, Action<SkyrimMod>> ObjectiveAlterations => new()
+    {
+        { "objectif au choix", mod => Theme(mod).Objectives[1].Flags = (QuestObjective.Flag)1 },
+        { "cible sous condition", mod => Theme(mod).Objectives[0].Targets[0].Flags = (Quest.TargetFlag)1 },
+        { "quête lancée par un événement", mod => Theme(mod).Event = new RecordType("SCPT") },
+    };
+
+    [Theory]
+    [MemberData(nameof(ObjectiveAlterations), DisableDiscoveryEnumeration = true)]
+    public void CatchesAQuestTiedToSomethingElse(string what, Action<SkyrimMod> alter)
+    {
+        _installation.BuildMod(alter);
+
+        Assert.NotEmpty(what);
+        AssertOnlyFailure("Quêtes de poupées");
+    }
+
+    [Fact]
+    public void CatchesAHeaderVersionRefusedByOlderRuntimes()
+    {
+        _installation.BuildMod(mod => mod.ModHeader.Stats.Version = 1.71f);
+
+        AssertOnlyFailure("En-tête et enregistrements");
+    }
+
+    [Fact]
+    public void CatchesAScriptBoundToAnotherRecord()
+    {
+        _installation.BuildMod(mod =>
+            TrackerProperties(mod).OfType<ScriptObjectProperty>().Single(p => p.Name == ModScripts.DollListProperty).Object.SetTo(ModRecords.WelcomeMessage));
+
+        AssertOnlyFailure("Propriétés des scripts");
     }
 
     [Fact]
@@ -200,6 +256,17 @@ public sealed class ModVerifierTests : IDisposable
 
         AssertOnlyFailure("Ancrages");
     }
+
+    [Fact]
+    public void CatchesAnAnchorFarFromItsDoll()
+    {
+        _installation.BuildMod();
+        _installation.Anchor(0).Placement = new Placement { Position = new Noggog.P3Float(3000, 0, 0) };
+
+        AssertOnlyFailure("Ancrages");
+    }
+
+    private static QuestFragmentAlias AliasScript(SkyrimMod mod, FormKey quest) => ((QuestAdapter)mod.Quests[quest].VirtualMachineAdapter!).Aliases[0];
 
     private static Quest Theme(SkyrimMod mod) => mod.Quests[ModRecords.ThemeQuest(0)];
 

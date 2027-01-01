@@ -32,6 +32,7 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
         using var plugin = SkyrimMod.CreateFromBinaryOverlay(ModLayout.PathIn(modDirectory, ModInfo.PluginFileName), SkyrimRelease.SkyrimSE);
         var quests = plugin.Quests.ToDictionary(q => q.FormKey);
         Check("En-tête et enregistrements", $"{ModRecords.All(table).Count} enregistrements, tous ajoutés", RecordProblems(plugin));
+        Check("Suivi, menu et accueil", "quêtes lancées avec la partie, scripts sur l'alias du joueur, message en notification", ServiceProblems(plugin, quests));
         Check("Quêtes de poupées", $"{table.Themes.Count} quêtes, {table.Dolls.Count} objectifs et cibles", table.Themes.SelectMany((t, i) => ThemeProblems(quests, t, i)));
         Check("Aucun verrou d'inventaire", "aucun alias « objet de quête »", LockProblems(plugin));
         Check("Textes du journal", $"{GameLanguage.All.Count} langues", TextProblems(plugin));
@@ -76,6 +77,11 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
             yield return $"drapeaux {plugin.ModHeader.Flags} au lieu de {Flags}";
         }
 
+        if (plugin.ModHeader.Stats.Version != PluginBuilder.HeaderVersion)
+        {
+            yield return $"version d'en-tête {plugin.ModHeader.Stats.Version} au lieu de {PluginBuilder.HeaderVersion}";
+        }
+
         if (!plugin.ModHeader.MasterReferences.Select(m => m.Master).SequenceEqual(PluginBuilder.Masters))
         {
             yield return $"masters {string.Join(", ", plugin.ModHeader.MasterReferences.Select(m => m.Master))}";
@@ -104,6 +110,48 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
         }
     }
 
+    /// <summary>The quests running from the start: without them, no doll is counted and no menu appears.</summary>
+    private static IEnumerable<string> ServiceProblems(ISkyrimModGetter plugin, Dictionary<FormKey, IQuestGetter> quests)
+    {
+        (FormKey Key, string PlayerScript)[] services =
+        [
+            (ModRecords.TrackerQuest, ModScripts.PlayerAlias.Name),
+            (ModRecords.MenuQuest, ModScripts.SkyUiPlayerLoadGameAlias),
+        ];
+        foreach (var (key, playerScript) in services)
+        {
+            if (!quests.TryGetValue(key, out var quest))
+            {
+                yield return $"{key} : quête absente";
+                continue;
+            }
+
+            if (quest.Flags != PluginBuilder.AlwaysOn || quest.Type != Quest.TypeEnum.None || quest.Event is not null)
+            {
+                yield return $"{quest.EditorID} : drapeaux {quest.Flags}, type {quest.Type}, événement {quest.Event}";
+            }
+
+            if (quest.Aliases.Count != 1 || quest.Aliases[0].ID != Aliases.PlayerId || quest.Aliases[0].ForcedReference.FormKey != Aliases.PlayerRef)
+            {
+                yield return $"{quest.EditorID} : alias du joueur absent ou posé sur une autre référence";
+            }
+
+            var scripts = quest.VirtualMachineAdapter?.Aliases ?? [];
+            if (scripts.Count != 1
+                || scripts[0].Property.Alias != Aliases.PlayerId
+                || scripts[0].Property.Object.FormKey != key
+                || !scripts[0].Scripts.Select(s => s.Name).SequenceEqual([playerScript]))
+            {
+                yield return $"{quest.EditorID} : {playerScript} absent de l'alias du joueur";
+            }
+        }
+
+        if (plugin.Messages.Any(m => m.Flags.HasFlag(Message.Flag.MessageBox)))
+        {
+            yield return "message d'accueil dans une fenêtre qui bloque le jeu";
+        }
+    }
+
     private IEnumerable<string> ThemeProblems(Dictionary<FormKey, IQuestGetter> quests, string theme, int index)
     {
         if (!quests.TryGetValue(ModRecords.ThemeQuest(index), out var quest))
@@ -112,9 +160,9 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
             yield break;
         }
 
-        if (quest.Flags != 0 || quest.Type != Quest.TypeEnum.SideQuest)
+        if (quest.Flags != 0 || quest.Type != Quest.TypeEnum.SideQuest || quest.Event is not null)
         {
-            yield return $"{theme} : drapeaux {quest.Flags}, type {quest.Type}";
+            yield return $"{theme} : drapeaux {quest.Flags}, type {quest.Type}, événement {quest.Event}";
         }
 
         var stages = quest.Stages.Select(s => (s.Index, Completes: s.LogEntries.Any(l => l.Flags == QuestLogEntry.Flag.CompleteQuest))).ToList();
@@ -138,6 +186,11 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
             if (objective.Index != doll.Objective || target?.ForcedReference.FormKey != doll.Anchor || target.Name != PluginBuilder.DollAlias(doll.Slot))
             {
                 yield return $"{theme} : l'objectif {objective.Index} ne part pas de l'ancrage de {doll}";
+            }
+
+            if ((objective.Flags ?? 0) != 0 || objective.Targets.Any(t => t.Flags != 0 || t.Conditions.Count > 0))
+            {
+                yield return $"{theme} : l'objectif {objective.Index} est lié à un autre ou à une condition";
             }
 
             if (place?.Type != QuestAlias.TypeEnum.Location || place.SpecificLocation.FormKey != doll.Place)
@@ -271,13 +324,12 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
             .. BindingProblems(ModScripts.Tracker, tracker.Scripts),
             .. BindingProblems(ModScripts.PlayerAlias, tracker.Aliases.SelectMany(a => a.Scripts).ToList()),
             .. BindingProblems(ModScripts.Config, menu.Scripts),
-            .. menu.Aliases.Single().Scripts.Single().Name == ModScripts.SkyUiPlayerLoadGameAlias ? Array.Empty<string>() : ["alias du menu sans le script de SkyUI"],
             .. markers.SelectMany(aliases => aliases).SelectMany(alias => BindingProblems(ModScripts.MarkerAlias, alias.Scripts)),
         ];
         problems.AddRange(table.Themes.Zip(markers)
             .Where(m => !m.Second.Select(a => (int)a.Property.Alias).SequenceEqual(table.Of(m.First).Select(d => d.Slot - 1)))
             .Select(m => $"{m.First} : poupées sans script de marqueur"));
-        return problems.Count > 0 ? problems : [.. ValueProblems(plugin, tracker.Scripts[0])];
+        return problems.Count > 0 ? problems : [.. ValueProblems(plugin, tracker.Scripts[0]), .. SingleValueProblems(plugin)];
     }
 
     /// <summary>The arrays of the tracker script and the list of the dolls: same rank, same doll.</summary>
@@ -295,6 +347,25 @@ internal sealed class ModVerifier(DollTable table, IReadOnlyDictionary<string, M
             ("lieux", Objects(ModScripts.TrackerProperties.Places).SequenceEqual(table.Dolls.Select(d => d.Place))),
         ];
         return comparisons.Where(c => !c.Same).Select(c => $"{c.What} : ordre ou valeurs différents");
+    }
+
+    /// <summary>The properties holding one record: the same name means the same record in every script.</summary>
+    private static IEnumerable<string> SingleValueProblems(ISkyrimModGetter plugin)
+    {
+        var expected = new Dictionary<string, FormKey>
+        {
+            [ModScripts.TrackerProperty] = ModRecords.TrackerQuest,
+            [ModScripts.DollListProperty] = ModRecords.DollList,
+            [ModScripts.TrackerProperties.WelcomeMessage] = ModRecords.WelcomeMessage,
+        };
+        return
+            from quest in plugin.Quests
+            let adapter = quest.VirtualMachineAdapter
+            where adapter is not null
+            from script in adapter.Scripts.Concat(adapter.Aliases.SelectMany(a => a.Scripts))
+            from property in script.Properties.OfType<IScriptObjectPropertyGetter>()
+            where property.Object.FormKey != expected.GetValueOrDefault(property.Name)
+            select $"{quest.EditorID}, {script.Name}.{property.Name} : {property.Object.FormKey}";
     }
 
     private IEnumerable<string> BindingProblems(ShippedScript script, IReadOnlyList<IScriptEntryGetter> attached)

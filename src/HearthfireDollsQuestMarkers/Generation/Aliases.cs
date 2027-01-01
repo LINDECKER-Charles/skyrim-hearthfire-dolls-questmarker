@@ -18,7 +18,7 @@ internal static class Aliases
     /// <summary>StoresText: the game keeps the name an objective shows, as its own quests do for the same use.</summary>
     public const QuestAlias.Flag NamedInText = Lenient | QuestAlias.Flag.StoresText;
 
-    private static readonly FormKey PlayerRef = new(ModKey.FromFileName("Skyrim.esm"), 0x14);
+    public static readonly FormKey PlayerRef = new(ModKey.FromFileName("Skyrim.esm"), 0x14);
 
     public static QuestAlias Player() => Reference(PlayerId, PlayerName, 0, PlayerRef);
 

@@ -3,6 +3,7 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace HearthfireDollsQuestMarkers.Verification;
 
@@ -12,6 +13,9 @@ internal sealed class DollSurroundings(DollTable table, ISkyrimModGetter dolls, 
     private const int InitiallyDisabled = 0x800;
     private const int Deleted = 0x20;
     private const int Persistent = 0x400;
+
+    /// <summary>A marker on its anchor must already lead to the doll: about 30 metres.</summary>
+    private const float MaxAnchorDistance = 2000;
 
     private readonly Dictionary<FormKey, ILocationGetter> _locations = game.Locations.ToDictionary(l => l.FormKey);
 
@@ -24,6 +28,9 @@ internal sealed class DollSurroundings(DollTable table, ISkyrimModGetter dolls, 
     private readonly Dictionary<FormKey, FormKey> _worlds = dolls.Worldspaces
         .SelectMany(world => world.EnumerateMajorRecords<IPlacedObjectGetter>().Select(placed => (placed.FormKey, World: world.FormKey)))
         .ToDictionary(p => p.FormKey, p => p.World);
+
+    private readonly Dictionary<FormKey, P3Float> _positions = dolls.EnumerateMajorRecords<IPlacedObjectGetter>()
+        .ToDictionary(p => p.FormKey, PositionOf);
 
     public IEnumerable<string> PlaceProblems()
     {
@@ -70,6 +77,10 @@ internal sealed class DollSurroundings(DollTable table, ISkyrimModGetter dolls, 
             {
                 yield return $"{doll} : ancrage {doll.Anchor} dans une autre cellule";
             }
+            else if ((PositionOf(found.Anchor) - _positions[doll.Reference]).Magnitude is > MaxAnchorDistance and var distance)
+            {
+                yield return $"{doll} : ancrage {doll.Anchor} à {distance:F0} unités de la poupée";
+            }
         }
     }
 
@@ -83,6 +94,8 @@ internal sealed class DollSurroundings(DollTable table, ISkyrimModGetter dolls, 
 
         return chain;
     }
+
+    private static P3Float PositionOf(IPlacedObjectGetter placed) => placed.Placement?.Position ?? default;
 
     private static IEnumerable<IPlacedGetter> Placed(ICellGetter cell) => cell.Persistent.Concat(cell.Temporary);
 }
