@@ -43,7 +43,8 @@ The plugin is light (ESL flag): it takes no regular plugin slot.
 3. In game, find a doll. Its quest appears a moment later.
 
 It can be added to a save in progress. The dolls you carry are counted at once. Those you have already stored at home are
-not: tick them in the **Dolls** page of the menu.
+not: tick them in the **Dolls** page of the menu. A group you have already completed reads *Completed* in the menu and adds
+nothing to the journal.
 
 ## The menu
 

@@ -47,7 +47,10 @@ Pour aller vite, en console : `help "doll" 4 misc` donne les FormID des poupées
 - [ ] *Quêtes dans le journal* décoché, puis recoché : mêmes quêtes qu'avant.
 - [ ] Marqueurs coupés pour une quête, puis pour toutes, puis remis : le journal garde les objectifs.
 - [ ] *Afficher toutes les quêtes* : la file de messages à l'écran reste supportable.
-- [ ] Page Poupées : cocher, puis décocher une poupée.
+- [ ] Page Poupées : cocher une poupée d'une quête affichée, fermer le menu, la décocher, fermer le menu. Son objectif se
+  coche, puis revient avec son marqueur.
+- [ ] *Suivre les nouvelles quêtes* décoché, aucune quête active : une quête de poupées qui apparaît reste inactive.
+- [ ] Ramasser une poupée d'un groupe affiché, les 11 quêtes étant visibles : le marqueur disparaît en quelques secondes.
 - [ ] Poser une poupée trouvée, la reprendre, la ranger dans un coffre : rien ne change.
 - [ ] Sauvegarder pendant qu'une quête s'affiche, recharger : rien en double, rien de perdu.
 - [ ] Sauvegarde qui a déjà des poupées dans l'inventaire : elles sont comptées en quelques secondes.

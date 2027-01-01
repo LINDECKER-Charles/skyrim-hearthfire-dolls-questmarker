@@ -24,6 +24,7 @@ ouverts.
 | Trois modes par quête : à la découverte, toujours, jamais | Le premier est la demande. Les deux autres servent à qui veut tout voir, ou ne plus voir une quête. |
 | Une quête débloquée devient active | Sinon ses marqueurs ne se voient pas tant que le joueur n'ouvre pas le journal. Réglable. |
 | La page Poupées cache le lieu tant que la quête est inconnue | La première poupée d'un groupe doit se trouver sans aide : c'est elle qui débloque. |
+| Un groupe complet avant que sa quête ait été affichée n'en lance aucune | Sur une partie avancée, le journal annoncerait d'un coup plusieurs quêtes terminées. Le menu les compte comme terminées. |
 | Cocher une poupée à la main | Une poupée rangée avant l'installation ne laisse aucune trace lisible par un script. |
 | La détection se fait sur l'objet, pas sur la poupée posée | Une poupée déplacée par un autre mod, ou sortie d'un coffre, compte aussi. |
 | Le marqueur part d'un ancrage du jeu, puis passe sur la poupée | Les poupées sont des références temporaires d'un plugin léger : le jeu peut ne pas les connaître avant d'avoir chargé leur cellule. |

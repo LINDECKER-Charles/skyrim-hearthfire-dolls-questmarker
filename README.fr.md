@@ -44,7 +44,8 @@ Le plugin est léger (drapeau ESL) : il ne prend pas de place de plugin ordinair
 3. En jeu, trouver une poupée. Sa quête apparaît un instant plus tard.
 
 Le mod s'ajoute à une partie en cours. Les poupées que vous portez sont comptées aussitôt. Celles déjà rangées chez vous ne
-le sont pas : cochez-les dans la page **Poupées** du menu.
+le sont pas : cochez-les dans la page **Poupées** du menu. Un groupe déjà complet est *Terminé* dans le menu et n'ajoute rien
+au journal.
 
 ## Le menu
 

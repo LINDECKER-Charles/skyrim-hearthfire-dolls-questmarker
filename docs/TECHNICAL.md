@@ -58,7 +58,9 @@ is open, then compares each quest with what it should be and changes what differ
 often as needed.
 
 A quest that must no longer be shown is stopped after its objectives are hidden. Shown again, it starts afresh, and the
-dolls found in the meantime are completed at once.
+dolls found in the meantime are completed at once. A group complete before its quest was ever shown starts no quest.
+
+An objective no longer completed goes dormant in the engine: a doll unticked in the menu has its objective displayed again.
 
 The menu only reads values computed outside it, names included: native calls made while a menu is open wait for the next
 frame, and a page of 41 lines would open slowly.
@@ -75,7 +77,8 @@ dotnet run --project src/HearthfireDollsQuestMarkers -- build
 3. `Papyrus/` compiles the scripts, or takes those of `dist/` when they come from the current sources: the compiler never
    produces the same bytes twice.
 4. `Verification/` reads the folder back from disk and compares it with the table, the texts, the sources, the game and every
-   installed `AdditionalHearthfireDolls.esp`. Each anchor must be a persistent reference, near its doll.
+   installed `AdditionalHearthfireDolls.esp`. Each anchor must be a persistent reference, at most
+   2,000 units (about 30 metres) from its doll.
 5. Only a folder that passes replaces `dist/`, with its report, [verification.md](verification.md).
 
 `package` and `deploy` verify `dist/` again first. `package --from-dist`, for a machine without the game, only accepts the
