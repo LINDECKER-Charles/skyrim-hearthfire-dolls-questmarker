@@ -1,0 +1,61 @@
+name: Bug report
+description: Markers missing, wrong or misbehaving
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game version
+      options:
+        - "1.5.97"
+        - 1.6.x (AE)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: doll-mod
+    attributes:
+      label: Additional Hearthfire Dolls version or translation
+    validations:
+      required: true
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Mod manager
+      options:
+        - MO2
+        - Vortex
+        - Manual
+        - Other
+  - type: textarea
+    id: mcm
+    attributes:
+      label: MCM settings
+      description: Pages "Quests" and "Markers". A screenshot is fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: log
+    attributes:
+      label: "Papyrus log lines containing `HFDQM`"
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I loaded HearthfireDollsQuestMarkers.esp after AdditionalHearthfireDolls.esp
