@@ -262,6 +262,7 @@ Function StartQuest(Quest akQuest, Int aiTheme)
 		tries += 1
 	EndWhile
 	If !akQuest.Start()
+		RegisterForSingleUpdate(10.0)
 		Return
 	EndIf
 
@@ -273,23 +274,32 @@ Function StartQuest(Quest akQuest, Int aiTheme)
 		akQuest.SetObjectiveDisplayed(ObjectiveOf(aiTheme, i))
 		i += 1
 	EndWhile
-	If followNewQuests
-		akQuest.SetActive()
-	EndIf
+	; Set either way: the game activates by itself a quest whose objectives appear while no other one is active.
+	akQuest.SetActive(followNewQuests)
 	UpdateQuest(akQuest, aiTheme)
 EndFunction
 
+; The dolls left are counted here: one picked up after its turn in the loop waits for the next pass, its objective too.
 Function UpdateQuest(Quest akQuest, Int aiTheme)
+	Int left = 0
 	Int i = FirstDolls[aiTheme]
 	While i < FirstDolls[aiTheme + 1]
 		Int objective = ObjectiveOf(aiTheme, i)
-		If found[i] != akQuest.IsObjectiveCompleted(objective)
-			akQuest.SetObjectiveCompleted(objective, found[i])
+		Bool isFound = found[i]
+		If isFound != akQuest.IsObjectiveCompleted(objective)
+			akQuest.SetObjectiveCompleted(objective, isFound)
+		EndIf
+		If !isFound
+			left += 1
+			; An objective no longer completed is not displayed again by the game.
+			If !akQuest.IsObjectiveDisplayed(objective)
+				akQuest.SetObjectiveDisplayed(objective)
+			EndIf
 		EndIf
 		i += 1
 	EndWhile
 	PlaceMarkers(akQuest, aiTheme)
-	If FoundIn(aiTheme) == DollsIn(aiTheme)
+	If left == 0
 		akQuest.SetStage(100)
 		akQuest.Stop()
 	EndIf
