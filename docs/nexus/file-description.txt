@@ -1,0 +1,1 @@
+Requires Additional Hearthfire Dolls, SKSE64 and SkyUI. Load after AdditionalHearthfireDolls.esp. Light plugin (ESL flag). English and French. Can be added to a save in progress.
