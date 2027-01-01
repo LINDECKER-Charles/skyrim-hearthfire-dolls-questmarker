@@ -3,12 +3,12 @@
     "in": "Trouver la {doll} ({place})",
     "near": "Trouver la {doll} (aux alentours : {place})"
   },
-  "welcome": "Hearthfire Dolls Quest Markers : trouvez une poupée pour débloquer la quête de son groupe, ou choisissez quoi afficher dans le menu de configuration des mods.",
+  "welcome": "Hearthfire Dolls Quest Markers : trouvez une poupée pour débloquer sa quête.",
   "dolls": {
     "dragonborn": "poupée Enfant de dragon",
-    "graybeard": "poupée Grise-Barbe",
+    "graybeard": "poupée Grise-barbe",
     "dragon-priest": "poupée Prêtre-dragon",
-    "dragonplate": "poupée en plaques de dragon",
+    "dragonplate": "poupée en armure pendragon",
     "imperial": "poupée impériale",
     "stormcloak": "poupée Sombrage",
     "thalmor": "poupée Thalmor",
@@ -21,7 +21,7 @@
     "archmage": "poupée Archimage",
     "psijic": "poupée Psijique",
     "frost-atronach": "poupée Atronach de glace",
-    "steel-plate": "poupée en plaques d'acier",
+    "steel-plate": "poupée en armure de plates",
     "elven": "poupée en armure elfique",
     "glass": "poupée en armure de verre",
     "ebony": "poupée en armure d'ébonite",
@@ -39,7 +39,7 @@
     "hooded": "poupée encapuchonnée",
     "solitude-guard": "poupée Garde de Solitude",
     "markarth-guard": "poupée Garde de Markarth",
-    "hjaalmarch-guard": "poupée Garde de Hjaalmarch",
+    "hjaalmarch-guard": "poupée Garde de Hjaalmarche",
     "whiterun-guard": "poupée Garde de Blancherive",
     "falkreath-guard": "poupée Garde d'Épervine",
     "riften-guard": "poupée Garde de Faillaise",
@@ -50,12 +50,12 @@
   "themes": {
     "voice": {
       "title": "Poupées : Voix et dragons",
-      "started": "Quelqu'un coud des poupées à l'image des grands noms des guerres draconiques : l'Enfant de dragon, une Grise-Barbe, un prêtre-dragon et un guerrier en plaques de dragon. Elles ne devraient pas rester seules.",
+      "started": "Quelqu'un coud des poupées à l'image des grands noms des guerres draconiques : l'Enfant de dragon, un Grise-barbe, un prêtre-dragon et un guerrier en armure pendragon. Elles ne devraient pas rester seules.",
       "completed": "Les quatre poupées de la Voix sont réunies. Aucune ne m'a encore crié dessus."
     },
     "war": {
       "title": "Poupées : guerre et justice",
-      "started": "Un Impérial, un Sombrage, un Thalmor et un bourreau. Dans la vraie vie, ils ne partageraient jamais une étagère : il va falloir leur en construire une.",
+      "started": "Un Impérial, un Sombrage, un Thalmor et un bourreau. Dans le vrai Bordeciel, ils ne partageraient jamais une étagère : il va falloir leur en construire une.",
       "completed": "Les quatre poupées de la guerre sont réunies. C'est la seule trêve de Bordeciel qui tienne."
     },
     "shadows": {
@@ -70,7 +70,7 @@
     },
     "armor": {
       "title": "Poupées : belles armures",
-      "started": "Plaques d'acier, elfique, verre, ébonite : celui qui a cousu ces poupées connaissait le travail des meilleurs forgerons, jusqu'à la dernière boucle.",
+      "started": "Armure de plates, elfique, de verre ou d'ébonite : celui qui a cousu ces poupées connaissait le travail des meilleurs forgerons, jusqu'à la dernière boucle.",
       "completed": "Les quatre poupées en armure sont réunies. Elles sont mieux équipées que la plupart des gardes."
     },
     "trades": {
@@ -90,7 +90,7 @@
     },
     "west": {
       "title": "Poupées : gardes de l'ouest",
-      "started": "Solitude, Markarth et Hjaalmarch ont chacune une poupée de leurs gardes. Elles veillent dans les casernes, à côté des vrais.",
+      "started": "Solitude, Markarth et Hjaalmarche ont chacune une poupée de leurs gardes. Elles veillent dans les casernes, à côté des vrais.",
       "completed": "Les trois gardes de l'ouest sont réunis. Mon étagère n'a jamais été aussi sûre."
     },
     "south": {

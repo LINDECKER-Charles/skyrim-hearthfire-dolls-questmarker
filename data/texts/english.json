@@ -3,7 +3,7 @@
     "in": "Find the {doll} ({place})",
     "near": "Find the {doll} (near {place})"
   },
-  "welcome": "Hearthfire Dolls Quest Markers: find a doll to unlock the quest of its group, or choose what is shown in the mod configuration menu.",
+  "welcome": "Hearthfire Dolls Quest Markers: find a doll to unlock its quest.",
   "dolls": {
     "dragonborn": "Dragonborn Doll",
     "graybeard": "Graybeard Doll",
