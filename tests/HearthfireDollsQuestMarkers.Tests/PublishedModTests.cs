@@ -17,7 +17,7 @@ public sealed class PublishedModTests
     }
 
     [Theory]
-    [InlineData("11/11", "10/11")]
+    [InlineData("Résultat : 1", "Résultat : ")]
     [InlineData(ModInfo.Name + " " + ModInfo.Version, ModInfo.Name + " 0.9.0")]
     [InlineData("| `HearthfireDollsQuestMarkers.esp` |", "| `Renamed.esp` |")]
     public void AReportThatDoesNotVouchForDistIsRefused(string original, string replacement)
