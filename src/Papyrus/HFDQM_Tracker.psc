@@ -146,19 +146,32 @@ EndFunction
 ; ---------------------------------------------------------------------------------------------------------------------
 ; Dolls
 
-; Counts the dolls carried. One stored before this mod was installed leaves no trace the game can give: the player ticks it
-; in the MCM. A doll unticked there stays so until it is picked up again.
+; Counts the dolls carried, and those on display in Better Skystone Castle. One stored anywhere else before this mod was
+; installed leaves no trace the game can give: the player ticks it in the MCM. A doll unticked there stays so until it is
+; picked up again.
 Function ScanDolls()
 	Actor player = Game.GetPlayer()
+	ObjectReference display = CastleChest()
 	Int i = 0
 	While i < found.Length
 		If !found[i] && !unticked[i]
-			If player.GetItemCount(DollList.GetAt(i)) > 0
+			Form doll = DollList.GetAt(i)
+			If player.GetItemCount(doll) > 0 || (display && display.GetItemCount(doll) > 0)
 				found[i] = True
 			EndIf
 		EndIf
 		i += 1
 	EndWhile
+EndFunction
+
+; Better Skystone Castle keeps in this persistent chest the dolls it displays. None without that mod, which is optional:
+; GetFormFromFile would log an error for a plugin that is not active, so SKSE is asked first.
+ObjectReference Function CastleChest()
+	String plugin = "BetterSkystoneCastle-HearthfireDolls.esp"
+	If !Game.IsPluginInstalled(plugin)
+		Return None
+	EndIf
+	Return Game.GetFormFromFile(0x800, plugin) As ObjectReference
 EndFunction
 
 Function ReadNames()
