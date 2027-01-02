@@ -10,14 +10,14 @@ Journal quests for [Additional Hearthfire Dolls](https://www.nexusmods.com/skyri
 Skyrim Special Edition. Its 41 dolls are split into 11 quests of 3 or 4 dolls, by theme. Find any doll: the quest of its
 group enters your journal, with a map and compass marker on each doll left to find.
 
-> **Version 0.1.0, not yet tested in game.** Its files are checked, its behaviour in a playthrough is not. Keep a save from
+> **Version 0.2.0, not yet tested in game.** Its files are checked, its behaviour in a playthrough is not. Keep a save from
 > before the installation. Version 1.0.0 will follow those tests.
 
 ## Features
 
 - 11 quests, each unlocked by the first doll you find in its group.
 - One objective and one marker per doll. Both are done as soon as you pick the doll up.
-- Each quest can be shown on discovery, right away or never.
+- One box per quest: tick it to have the quest now, untick it to hide it. The unlock by the first doll can be turned off.
 - Markers can be switched off for one quest or for all. The journal still tells where each doll is.
 - One switch takes every doll quest out of the journal. Your dolls are still counted.
 - A page listing the 41 dolls, where you can tick those you found before installing this mod.
@@ -42,9 +42,10 @@ The plugin is light (ESL flag): it takes no regular plugin slot.
    that way.
 3. In game, find a doll. Its quest appears a moment later.
 
-It can be added to a save in progress. The dolls you carry are counted at once. Those you have already stored at home are
-not: tick them in the **Dolls** page of the menu. A group you have already completed reads *Completed* in the menu and adds
-nothing to the journal.
+It can be added to a save in progress. The dolls you carry are counted at once, and so are those on display in
+[Better Skystone Castle](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle). Those you have already
+stored anywhere else are not: tick them in the **Dolls** page of the menu. A group you have already completed reads
+*Completed* in the menu and adds nothing to the journal.
 
 ## The menu
 
@@ -54,9 +55,11 @@ your game.
 | Quests page | Effect |
 |---|---|
 | Quests in the journal | On by default. Off: the doll quests leave the journal, with their markers. Your choices are kept. |
+| Unlock with the first doll | On by default. The first doll you find in a group starts its quest. Off: only the quests you tick are shown. |
 | Follow new quests | On by default. A doll quest that appears is set active, so its markers show at once. |
-| Show all quests now, Wait for the first doll | Sets the 11 quests to *Always*, or back to *On discovery*. |
-| When each quest is shown | *On discovery*, *Always* or *Never*, for each quest. A finished quest reads *Completed*. |
+| Show all quests, Hide all quests | Ticks or unticks the 11 quests. |
+| Forget my choices | The quests ticked or unticked by hand follow your finds again. |
+| Quests shown | One box per quest. Tick it to unlock the quest now, untick it to hide it: it stays so, whatever you find next. A finished quest reads *Completed*. |
 
 | Markers page | Effect |
 |---|---|
@@ -64,7 +67,8 @@ your game.
 | Markers of each quest | The same, quest by quest. |
 
 The **Dolls** page lists the 41 dolls by quest. A doll reads *Found*, or the place where it waits, or *???* as long as its
-quest is unknown. Select a doll to mark it as found or not found.
+quest is not unlocked. Select a doll to mark it as found or not found. One you mark as not found stays so until you pick it up
+again.
 
 <p align="center"><img src="docs/images/illustration-mcm-quests.png" alt="The Quests page of the menu" width="49%"> <img src="docs/images/illustration-journal.png" alt="A doll quest in the journal" width="49%"></p>
 
@@ -80,6 +84,8 @@ English ones, except for the names of the places, which come from the game. To a
   and its translations work as long as they keep its FormIDs.
 - **Mods that move a doll**: the marker follows the doll once its area is loaded. Until then it may point to the old place.
 - **Mods that add other dolls**: these dolls have no quest here and change nothing.
+- **[Better Skystone Castle](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle)** (optional): the dolls on
+  display in its collection hall are counted on each save load.
 
 ## Limitations
 
