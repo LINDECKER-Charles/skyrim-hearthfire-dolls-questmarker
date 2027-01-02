@@ -111,7 +111,7 @@ class Mod:
 
 # One save, shown by every illustration: a player who settled in Whiterun and changed a few settings.
 FOUND = ("executioner", "whiterun-guard", "falkreath-guard", "riften-guard", "steel-plate", "blacksmith", "companion")
-MODES = {"voice": "ModeAlways", "war": "ModeNever"}  # the other quests are left on "On discovery"
+CHOICES = {"voice": True, "war": False}  # quests ticked or unticked by hand; the other ones follow the finds
 UNMARKED = ("armor",)  # quests whose markers are switched off
 TRACKED = "trades"  # quest open in the journal
 STANDING_AT = "companion"  # the last doll found: the compass is read from there
@@ -123,14 +123,13 @@ class Scenario:
     def __init__(self, mod):
         keys = [t.key for t in mod.themes]
         self.found = {mod.named(n).index for n in FOUND}
-        self.modes = [MODES.get(k, "ModeDiscovery") for k in keys]
         self.unmarked = {keys.index(k) for k in UNMARKED}
         self.tracked = keys.index(TRACKED)
         self.size = [len(mod.quest(t)) for t in range(QUESTS)]
         self.count = [sum(d.index in self.found for d in mod.quest(t)) for t in range(QUESTS)]
         self.completed = {t for t in range(QUESTS) if self.count[t] == self.size[t]}
-        self.revealed = {t for t in range(QUESTS) if self.count[t] or self.modes[t] == "ModeAlways"}
-        self.running = sorted(t for t in self.revealed - self.completed if self.modes[t] != "ModeNever")
+        self.wanted = {t for t, k in enumerate(keys) if CHOICES.get(k, self.count[t] > 0)}
+        self.running = sorted(self.wanted - self.completed)
         self.marked = [d for d in mod.dolls
                        if d.theme in self.running and d.theme not in self.unmarked and d.index not in self.found]
         self.standing = mod.named(STANDING_AT)

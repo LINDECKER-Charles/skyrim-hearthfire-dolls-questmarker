@@ -11,14 +11,15 @@ Kelretu, pour Skyrim Special Edition. Ses 41 poupées sont réparties en 11 quê
 n'importe laquelle : la quête de son groupe entre au journal, avec un marqueur de carte et de boussole sur chaque poupée
 restante.
 
-> **Version 0.1.0, pas encore essayée en jeu.** Ses fichiers sont contrôlés, son comportement en partie ne l'est pas.
+> **Version 0.2.0, pas encore essayée en jeu.** Ses fichiers sont contrôlés, son comportement en partie ne l'est pas.
 > Gardez une sauvegarde d'avant l'installation. La version 1.0.0 suivra ces essais.
 
 ## Fonctions
 
 - 11 quêtes, chacune débloquée par la première poupée trouvée dans son groupe.
 - Un objectif et un marqueur par poupée. Ramasser la poupée règle les deux.
-- Chaque quête s'affiche à la découverte, tout de suite ou jamais.
+- Une case par quête : cochée, la quête est là tout de suite ; décochée, elle est masquée. Le déblocage par la première
+  poupée se désactive.
 - Les marqueurs se coupent pour une quête ou pour toutes. Le journal dit toujours où est chaque poupée.
 - Un interrupteur sort toutes les quêtes de poupées du journal. Vos poupées restent comptées.
 - Une page liste les 41 poupées : on y coche celles trouvées avant d'installer ce mod.
@@ -43,9 +44,10 @@ Le plugin est léger (drapeau ESL) : il ne prend pas de place de plugin ordinair
    range ainsi.
 3. En jeu, trouver une poupée. Sa quête apparaît un instant plus tard.
 
-Le mod s'ajoute à une partie en cours. Les poupées que vous portez sont comptées aussitôt. Celles déjà rangées chez vous ne
-le sont pas : cochez-les dans la page **Poupées** du menu. Un groupe déjà complet est *Terminé* dans le menu et n'ajoute rien
-au journal.
+Le mod s'ajoute à une partie en cours. Les poupées que vous portez sont comptées aussitôt, comme celles exposées dans
+[Better Skystone Castle](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle). Celles déjà rangées
+ailleurs ne le sont pas : cochez-les dans la page **Poupées** du menu. Un groupe déjà complet est *Terminé* dans le menu et
+n'ajoute rien au journal.
 
 ## Le menu
 
@@ -55,9 +57,11 @@ menu et sont gardés dans la sauvegarde.
 | Page Quêtes | Effet |
 |---|---|
 | Quêtes dans le journal | Actif par défaut. Décoché : les quêtes de poupées quittent le journal, avec leurs marqueurs. Vos choix sont gardés. |
+| Débloquer à la première trouvée | Actif par défaut. La première poupée trouvée d'un groupe lance sa quête. Décoché : seules les quêtes que vous cochez s'affichent. |
 | Suivre les nouvelles quêtes | Actif par défaut. Une quête qui apparaît devient active : ses marqueurs se voient aussitôt. |
-| Afficher toutes les quêtes, Attendre la première poupée | Règle les 11 quêtes sur *Toujours*, ou les remet sur *À la découverte*. |
-| Quand afficher chaque quête | *À la découverte*, *Toujours* ou *Jamais*, pour chaque quête. Une quête finie indique *Terminée*. |
+| Afficher toutes les quêtes, Masquer toutes les quêtes | Coche ou décoche les 11 quêtes. |
+| Oublier mes choix | Les quêtes cochées ou décochées à la main suivent de nouveau vos trouvailles. |
+| Quêtes affichées | Une case par quête. Cochée, la quête se débloque tout de suite ; décochée, elle est masquée, quoi que vous trouviez ensuite. Une quête finie indique *Terminée*. |
 
 | Page Marqueurs | Effet |
 |---|---|
@@ -65,7 +69,8 @@ menu et sont gardés dans la sauvegarde.
 | Marqueurs de chaque quête | La même chose, quête par quête. |
 
 La page **Poupées** liste les 41 poupées par quête. Une poupée indique *Trouvée*, ou le lieu où elle attend, ou *???* tant
-que sa quête est inconnue. Sélectionnez-en une pour la marquer trouvée ou non trouvée.
+que sa quête n'est pas débloquée. Sélectionnez-en une pour la marquer trouvée ou non trouvée. Marquée non trouvée, elle le
+reste jusqu'à ce que vous la ramassiez de nouveau.
 
 <p align="center"><img src="docs/images/illustration-mcm-quests.png" alt="La page Quêtes du menu, en anglais" width="49%"> <img src="docs/images/illustration-journal.png" alt="Une quête de poupées dans le journal, en anglais" width="49%"></p>
 
@@ -81,6 +86,8 @@ anglais, sauf les noms des lieux, qui viennent du jeu. Pour en ajouter une : [CO
 - **Mods qui déplacent une poupée** : le marqueur suit la poupée une fois sa zone chargée. Avant cela, il peut montrer
   l'ancien endroit.
 - **Mods qui ajoutent d'autres poupées** : elles n'ont pas de quête ici et ne changent rien.
+- **[Better Skystone Castle](https://github.com/LINDECKER-Charles/Skyrim-Better-Skystone-Castle)** (facultatif) : les poupées
+  exposées dans sa salle des collections sont comptées à chaque chargement.
 
 ## Limites
 

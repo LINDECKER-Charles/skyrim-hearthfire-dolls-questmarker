@@ -36,15 +36,20 @@ ObjectReference[] Property Anchors Auto
 Location[] Property Places Auto
 Message Property WelcomeMessage Auto
 
-; Choices made in the MCM.
+; Choices made in the MCM. For each quest, modes holds 0 to follow the finds, 1 for shown, 2 for hidden. 0.1.0 wrote these
+; same values for its three display modes: the name of the array is what gives them back from its saves.
 Bool questsEnabled = True
 Bool markersEnabled = True
 Bool followNewQuests = True
 Int[] modes
 Bool[] markersHidden
 
+; Since 0.2.0. A save made before starts it at False, whatever its initial value: False is the default choice.
+Bool unlockByHand
+
 ; State.
 Bool[] found
+Bool[] unticked
 Bool welcomed
 Bool scanPending
 Bool busy
@@ -64,13 +69,20 @@ Event OnInit()
 		dollNames = new String[41]
 		placeNames = new String[41]
 	EndIf
-	scanPending = True
-	RegisterForSingleUpdate(5.0)
+	Prepare()
 EndEvent
 
 ; Called by HFDQM_PlayerAlias on every save load. The names are read again: a translation may have been installed.
 Function OnGameLoaded()
 	busy = False
+	Prepare()
+EndFunction
+
+; OnInit does not run again in a save that already holds the mod: an array added by a later version is created here.
+Function Prepare()
+	If !unticked
+		unticked = new Bool[41]
+	EndIf
 	scanPending = True
 	RegisterForSingleUpdate(5.0)
 EndFunction
@@ -79,6 +91,7 @@ EndFunction
 Function OnDollTaken(Int aiDoll)
 	If found && !found[aiDoll]
 		found[aiDoll] = True
+		unticked[aiDoll] = False
 		RegisterForSingleUpdate(0.5)
 	EndIf
 EndFunction
@@ -97,7 +110,7 @@ Event OnUpdate()
 	If scanPending
 		scanPending = False
 		ReadNames()
-		ScanInventory()
+		ScanDolls()
 		ready = True
 	EndIf
 
@@ -127,23 +140,38 @@ EndFunction
 
 ; Version of the mod, checked against the generator by the build.
 String Function Version()
-	Return "0.1.0"
+	Return "0.2.0"
 EndFunction
 
 ; ---------------------------------------------------------------------------------------------------------------------
 ; Dolls
 
-; Counts the dolls carried. Those found before this mod was installed and stored since leave no trace the game can give:
-; the player ticks them in the MCM.
-Function ScanInventory()
+; Counts the dolls carried, and those on display in Better Skystone Castle. One stored anywhere else before this mod was
+; installed leaves no trace the game can give: the player ticks it in the MCM. A doll unticked there stays so until it is
+; picked up again.
+Function ScanDolls()
 	Actor player = Game.GetPlayer()
+	ObjectReference display = CastleChest()
 	Int i = 0
 	While i < found.Length
-		If !found[i] && player.GetItemCount(DollList.GetAt(i)) > 0
-			found[i] = True
+		If !found[i] && !unticked[i]
+			Form doll = DollList.GetAt(i)
+			If player.GetItemCount(doll) > 0 || (display && display.GetItemCount(doll) > 0)
+				found[i] = True
+			EndIf
 		EndIf
 		i += 1
 	EndWhile
+EndFunction
+
+; Better Skystone Castle keeps in this persistent chest the dolls it displays. None without that mod, which is optional:
+; GetFormFromFile would log an error for a plugin that is not active, so SKSE is asked first.
+ObjectReference Function CastleChest()
+	String plugin = "BetterSkystoneCastle-HearthfireDolls.esp"
+	If !Game.IsPluginInstalled(plugin)
+		Return None
+	EndIf
+	Return Game.GetFormFromFile(0x800, plugin) As ObjectReference
 EndFunction
 
 Function ReadNames()
@@ -192,31 +220,13 @@ EndFunction
 ; ---------------------------------------------------------------------------------------------------------------------
 ; Doll quests
 
-; When a quest is shown: once a doll of its group is found, always, or never.
-Int Function OnDiscovery()
-	Return 0
-EndFunction
-
-Int Function Always()
-	Return 1
-EndFunction
-
-Int Function Never()
-	Return 2
-EndFunction
-
 ; A group is complete once its dolls are found, whether or not its quest was shown.
 Bool Function IsComplete(Int aiTheme)
 	Return ThemeQuests[aiTheme].IsCompleted() || FoundIn(aiTheme) == DollsIn(aiTheme)
 EndFunction
 
-; A group is known once one of its dolls is found, or once the player asked to see it.
-Bool Function IsRevealed(Int aiTheme)
-	Return modes[aiTheme] == Always() || FoundIn(aiTheme) > 0
-EndFunction
-
 Bool Function IsQuestShown(Int aiTheme)
-	Return questsEnabled && modes[aiTheme] != Never() && IsRevealed(aiTheme)
+	Return questsEnabled && IsQuestWanted(aiTheme)
 EndFunction
 
 Int Function UnlockedQuests()
@@ -386,19 +396,44 @@ Function FollowNewQuests(Bool abFollow)
 	followNewQuests = abFollow
 EndFunction
 
-Int Function ModeOf(Int aiTheme)
-	Return modes[aiTheme]
+Bool Function UnlocksOnFirstFind()
+	Return !unlockByHand
 EndFunction
 
-Function SetMode(Int aiTheme, Int aiMode)
-	modes[aiTheme] = aiMode
+Function UnlockOnFirstFind(Bool abUnlock)
+	unlockByHand = !abUnlock
 	ApplySoon()
 EndFunction
 
-Function SetAllModes(Int aiMode)
+; Whether the quest is ticked. A choice made by hand wins over the finds until ForgetChoices.
+Bool Function IsQuestWanted(Int aiTheme)
+	If modes[aiTheme] == 0
+		Return !unlockByHand && FoundIn(aiTheme) > 0
+	EndIf
+	Return modes[aiTheme] == 1
+EndFunction
+
+Function WantQuest(Int aiTheme, Bool abWant)
+	If abWant
+		modes[aiTheme] = 1
+	Else
+		modes[aiTheme] = 2
+	EndIf
+	ApplySoon()
+EndFunction
+
+Function WantAllQuests(Bool abWant)
 	Int i = 0
 	While i < modes.Length
-		modes[i] = aiMode
+		WantQuest(i, abWant)
+		i += 1
+	EndWhile
+EndFunction
+
+Function ForgetChoices()
+	Int i = 0
+	While i < modes.Length
+		modes[i] = 0
 		i += 1
 	EndWhile
 	ApplySoon()
@@ -424,6 +459,7 @@ EndFunction
 
 Function SetFound(Int aiDoll, Bool abFound)
 	found[aiDoll] = abFound
+	unticked[aiDoll] = !abFound
 	ApplySoon()
 EndFunction
 

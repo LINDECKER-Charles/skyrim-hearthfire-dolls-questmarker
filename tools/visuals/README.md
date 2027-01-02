@@ -52,8 +52,8 @@ atronach is drawn without its inner layer.
 **They are illustrations, not screenshots**: `illustrations.stamp`, their only way out, writes it in a corner. The pieces
 are the vector shapes of the game's interface movies, placed where the movies place them; what a menu fills in at run time is
 laid out here. One scenario (`data.Scenario`) is shared by all of them and follows the rules of `HFDQM_Tracker`: seven dolls
-found, "Everyday Folk" and "Fine Armor" unlocked, "Voice and Dragons" on *Always*, "War and Justice" on *Never*, "Guards of
-the South" completed, and the markers of "Fine Armor" switched off.
+found, "Everyday Folk" and "Fine Armor" unlocked, "Voice and Dragons" ticked and "War and Justice" unticked by hand, "Guards
+of the South" completed, and the markers of "Fine Armor" switched off.
 
 - **Journal**: objectives in index order; completed quests are left out of the list; the log entry is drawn smaller than in
   the movie to fit three lines.

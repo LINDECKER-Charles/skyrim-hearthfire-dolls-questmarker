@@ -46,10 +46,32 @@ again at every pass, and a pass runs when a save is loaded, when a doll is picke
 
 The player alias filters its inventory events on `HFDQM_DollList`. What counts is the item, not the placed reference: a doll
 taken from a chest, moved by another mod or given by an actor counts too. A doll found stays found, wherever it goes next.
-On every save load the inventory is scanned once more. A doll stored before the mod was installed leaves nothing to read:
-the player ticks it in the menu.
 
-A quest is shown when quests are on, its mode is not *Never*, and either its mode is *Always* or one of its dolls is found.
+On every save load, `ScanDolls` counts once more the dolls carried, and those in the chest of Better Skystone Castle. A doll
+stored anywhere else before the mod was installed leaves nothing to read: the player ticks it in the menu. A doll unticked
+there is skipped by the scan until it is picked up again.
+
+### Better Skystone Castle
+
+An optional mod: no master, no property. Its hall displays the dolls held by one persistent chest, `000800` of
+`BetterSkystoneCastle-HearthfireDolls.esp`, which takes the original items of Additional Hearthfire Dolls. `CastleChest`
+asks `Game.IsPluginInstalled` first: SKSE answers for light plugins too, and only when they are active. `Game.GetFormFromFile`
+alone would write an error to the Papyrus log without that plugin. One scan per load is enough: a doll put on display later
+went through the inventory, and was counted there.
+
+## Which quests are shown
+
+A quest is shown when quests are on and its box is ticked. Until the player touches it, a box follows the finds: ticked once
+a doll of the group is found, unless *Unlock with the first doll* is off. A box changed by hand keeps its value until
+*Forget my choices*.
+
+## Saves made with 0.1.0
+
+- `modes` holds, for each quest, 0 to follow the finds, 1 for shown, 2 for hidden. 0.1.0 wrote these values for *On
+  discovery*, *Always* and *Never*: a save keeps them because the variable keeps its name. **Never rename it.**
+- `unlockByHand` is new. It is stored as a negation: a save starts a new variable at `False`.
+- `unticked` is new too, and an array: `OnInit` does not run again, so `Prepare` creates it on load.
+- The menu lost one variable: the game may log one warning about it on the first load, then forgets it.
 
 ## One pass for everything
 

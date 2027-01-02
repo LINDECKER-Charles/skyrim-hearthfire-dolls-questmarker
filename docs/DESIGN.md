@@ -50,3 +50,32 @@ de la première version publiée.
 
 Aucun à ce jour. La liste à dérouler est dans [nexus/README.md](nexus/README.md). Les contrôles de `docs/verification.md`
 portent sur les fichiers.
+
+## Essai de la 0.1.0 et demandes du mainteneur (2027-01-02)
+
+Le mainteneur a essayé la 0.1.0 dans sa partie et a relevé deux points :
+
+- Le menu n'a pas le style des deux autres mods de la série : un sélecteur à trois modes par quête, au lieu d'une case. Il
+  demande de **cocher ou décocher les quêtes** que l'on veut avoir, de **pouvoir désactiver le système de quêtes**, et
+  d'**aligner ce mod** sur les autres.
+- **Les poupées déposées au château de Skystone ne sont pas comptées.** Elles doivent l'être.
+
+La demande d'origine reste : la première poupée trouvée d'un groupe débloque sa quête.
+
+### Choix de réalisation de la 0.2.0
+
+Non arbitrés par le mainteneur.
+
+| Choix | Raison |
+|---|---|
+| Comportement repris de Way Stones Quest Markers | Le plus proche des deux : une case par quête, un interrupteur général, un déblocage à la première trouvaille qui se désactive, tout afficher, tout masquer, oublier mes choix. Remplace les trois modes de la 0.1.0. |
+| Un choix fait à la main l'emporte sur les trouvailles, jusqu'à « Oublier mes choix » | Une quête décochée ne doit pas revenir à la trouvaille suivante. |
+| La page Marqueurs et « Suivre les nouvelles quêtes » restent | Les deux autres mods ne les ont pas. Mais couper les marqueurs fait partie de la demande d'origine, et ce sont déjà des cases. |
+| Les lieux d'un groupe se cachent de nouveau quand sa quête est décochée | Une seule règle pour la page Poupées, celle de Way Stones. |
+| Une poupée décochée à la main le reste jusqu'à ce qu'on la ramasse | Sinon le château la recompterait à chaque chargement. |
+| Le coffre du château est lu sans dépendance : ni master, ni propriété | Better Skystone Castle est facultatif. |
+
+Le coffre corrige une raison donnée plus haut : une poupée rangée avant l'installation laisse une trace quand elle est
+exposée dans Better Skystone Castle. Rangée ailleurs, elle se coche toujours à la main.
+
+La 0.2.0 n'a pas encore été essayée en jeu.

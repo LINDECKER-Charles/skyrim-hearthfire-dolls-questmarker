@@ -262,12 +262,13 @@ class Menu(Painter):
 
 
 def mcm_quests(game, mod, sc):
-    """ShowQuestsPage: everything on, two quests taken off "On discovery", the quest of the journal highlighted."""
+    """ShowQuestsPage: everything on, one quest ticked and one unticked by hand, the quest of the journal highlighted."""
     m = Menu(game, mod, sc, "PageQuests")
     t = mod.menu
     m.rows(0, [
-        t("HeaderQuests"), (t("Quests"), True, True, False), (t("Follow"), True, True, False),
-        (t("ShowAll"), "", True, False), (t("DiscoverAll"), "", True, False), None,
+        t("HeaderQuests"), (t("Quests"), True, True, False), (t("AutoUnlock"), True, True, False),
+        (t("Follow"), True, True, False), (t("ShowAll"), "", True, False), (t("HideAll"), "", True, False),
+        (t("Automatic"), "", True, False), None,
         t("HeaderStatus"), (t("Found"), f"{len(sc.found)} / {DOLLS}", False, False),
         (t("Version"), mod.version, False, False)])
     quests = []
@@ -275,9 +276,9 @@ def mcm_quests(game, mod, sc):
         if i in sc.completed:
             quests.append((theme.title, t("Completed"), False, False))
         else:
-            quests.append((f"{theme.title} ({sc.count[i]}/{sc.size[i]})", t(sc.modes[i]), True, i == sc.tracked))
-    m.rows(1, [t("HeaderModes"), *quests])
-    m.info("ModeInfo")
+            quests.append((f"{theme.title} ({sc.count[i]}/{sc.size[i]})", i in sc.wanted, True, i == sc.tracked))
+    m.rows(1, [t("HeaderQuestList"), *quests])
+    m.info("QuestInfo")
     return m.img
 
 
@@ -301,7 +302,7 @@ def mcm_dolls(game, mod, sc):
     def where(d):
         if d.index in sc.found:
             return mod.menu("FoundState")
-        return d.place if d.theme in sc.revealed else mod.menu("Undiscovered")
+        return d.place if d.theme in sc.wanted else mod.menu("Undiscovered")
 
     def rows(themes):
         out = []

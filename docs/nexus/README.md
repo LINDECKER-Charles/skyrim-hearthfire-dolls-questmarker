@@ -19,7 +19,7 @@ jeu.
 
 ## Avant la première publication
 
-La 0.1.0 n'est publiée que sur GitHub. La page Nexus attend la 1.0.0.
+Les versions 0.x ne sont publiées que sur GitHub. La page Nexus attend la 1.0.0.
 
 1. Essai en jeu, liste ci-dessous, et corrections éventuelles.
 2. Passer `ModInfo.Version` et `HFDQM_Tracker.Version()` à `1.0.0`, puis `build`.
@@ -42,8 +42,16 @@ Pour aller vite, en console : `help "doll" 4 misc` donne les FormID des poupées
 - [ ] Une poupée en intérieur : le marqueur mène à la porte, puis à la poupée.
 - [ ] La poupée de Griffenoire : la carte montre une entrée à la surface.
 - [ ] Trouver la dernière poupée du groupe : la quête passe dans les terminées, sans marqueur restant.
-- [ ] Mode *Jamais*, puis *À la découverte* : la quête quitte le journal, revient, garde les poupées trouvées.
-- [ ] Mode *Toujours* sur un groupe inconnu : la quête arrive sans poupée trouvée.
+- [ ] Sauvegarde faite avec la 0.1.0 : les quêtes affichées restent, celles réglées sur *Toujours* sont cochées, celles sur
+  *Jamais* décochées.
+- [ ] Poupées exposées dans Better Skystone Castle, jamais comptées : elles passent à *Trouvée* quelques secondes après le
+  chargement, et leurs quêtes se débloquent.
+- [ ] Sans Better Skystone Castle : aucune ligne du journal Papyrus ne nomme `BetterSkystoneCastle-HearthfireDolls.esp`.
+- [ ] Décocher une quête, fermer le menu, la recocher : elle quitte le journal, revient, garde les poupées trouvées.
+- [ ] Cocher une quête dont aucune poupée n'est trouvée : elle arrive au journal, ses lieux s'affichent dans la page Poupées.
+- [ ] Quête décochée, puis une autre poupée de son groupe ramassée : elle ne revient pas.
+- [ ] *Débloquer à la première trouvée* décoché, puis une poupée d'un groupe nouveau : elle compte, aucune quête n'arrive.
+- [ ] *Masquer toutes les quêtes*, puis *Oublier mes choix* : les quêtes des groupes entamés reviennent.
 - [ ] *Quêtes dans le journal* décoché, puis recoché : mêmes quêtes qu'avant.
 - [ ] Marqueurs coupés pour une quête, puis pour toutes, puis remis : le journal garde les objectifs.
 - [ ] *Afficher toutes les quêtes* : la file de messages à l'écran reste supportable.
