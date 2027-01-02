@@ -54,17 +54,17 @@ public sealed partial class PapyrusFilesTests
         Assert.Throws<InvalidDataException>(() => PexFile.Read(bytes[..(bytes.Length / 2)]));
     }
 
-    /// <summary>Every array the scripts create has one entry per doll, per quest, or per menu page or display mode.</summary>
+    /// <summary>Every array the scripts create has one entry per doll, per quest, or per menu page.</summary>
     [Fact]
     public void ScriptArraysFitTheDollTable()
     {
-        const int PagesAndModes = 3;
+        const int Pages = 3;
         var sources = ScriptSources.Of(Workspace.Locate());
         var sizes = new[] { ModScripts.Tracker, ModScripts.Config }
             .SelectMany(script => ArraySize().Matches(File.ReadAllText(sources.PathOf(script))))
             .Select(m => int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture));
 
-        Assert.Equal([PagesAndModes, DollTable.ThemeCount, DollTable.DollCount], sizes.Distinct().Order());
+        Assert.Equal([Pages, DollTable.ThemeCount, DollTable.DollCount], sizes.Distinct().Order());
     }
 
     [Fact]
